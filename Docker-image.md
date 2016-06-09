@@ -63,9 +63,9 @@ docker start [name]
 ```
 
 #### [Memory](#memory)
-It is advisable to define the memory limit of the container in order to control resources consumption. Basically, an empty Gaggle's store consumes about 44 Mo for NodeJS engine and the modules. The store lives in memory without compression, so you have to define the limits according to your own estimation of the consumption.
+It is advisable to define the memory limit of the container in order to control resources consumption. Basically, an empty Gaggle's store consumes about 20 Mo for NodeJS engine and the modules. The store lives in memory without compression, so you have to define the limits according to your own estimation of the consumption.
 
-For example, to limit consumption at 60 Mo (About 16 MB usable for the store) : 
+For example, to limit consumption at 60 Mo (About 40 Mo usable for the store) : 
 ```
 docker run -d -m 60M --net=host jbla/gaggle
 ```

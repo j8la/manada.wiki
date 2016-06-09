@@ -215,7 +215,7 @@ curl -u [username]:[password] -X POST https://[ip]:8000/api/store/[node1]/[key1]
 
 ### [Put a value in a key](#put-a-value-in-a-key)
 ```
-curl -u [username]:[password] -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' https://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 - **200** : OK
@@ -226,7 +226,7 @@ curl -u [username]:[password] -H "Content-Type: application/json" -X PUT -d '{"v
 
 ### [Delete a node](#delete-a-node)
 ```
-curl -u [username]:[password] -X DELETE -https://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X DELETE https://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 - **200** : OK
@@ -237,7 +237,7 @@ curl -u [username]:[password] -X DELETE -https://[ip]:8000/api/store/[node1]
 
 ### [Delete a key](#delete-a-key)
 ```
-curl -u [username]:[password] -X DELETE -https://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X DELETE https://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response : 
 - **200** : OK

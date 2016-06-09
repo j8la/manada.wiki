@@ -47,4 +47,4 @@ It is not recommended to push updates in the store simultaneously on all instanc
 
 ![Gaggle example](https://mjdtpw-bn1306.files.1drv.com/y3mVuz7KRHmFWV2qwI7SliKCrODNjZRs6lMK8KxOPYda3ekyOkVIyRjAS2GIVLZlnaOXCVp7IYB0nFDzfApWEIgi1cbCPl85iLhRK427eR4qjRyEC5SAlcwKHIa1ZZx_e_NN8lw5GfGhxCNbahpmK4Dnw?width=660&height=262&cropmode=none)
 
-The development is quite young and improvements are planned. A graphical client prototype being developed in Powershell, will be available soon on another repository.
+The development is quite young and improvements are planned. A graphical client prototype will be available soon on another repository.

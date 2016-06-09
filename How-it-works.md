@@ -2,7 +2,7 @@
 - [Introduction](#Introduction)
 - [Network](#Network)
 - [Store](#Store)
-- [request and update the store](#request-and-update-the-store)
+- [Request and update the store](#request-and-update-the-store)
 
 =====
 
@@ -42,7 +42,7 @@ The JSON file looks like this :
 
 A key can contain a JSON structure but you must escape special characters before insert. In this case, you have to manage the JSON structure in a key by yourself. Gaggle keeps control only at first level, you can't modify, for example, a sub node or a sub key via the Gaggle REST API.
 
-### [request and update the store](#request-and-update-the-store)
+### [Request and update the store](#request-and-update-the-store)
 It is not recommended to push updates in the store simultaneously on all instances but to use basically a single point to manage the connection redundancy to the store with the list of members returned through the REST API. However, you can get datas from any instance at the same time.
 
 ![Gaggle example](https://mjdtpw-bn1306.files.1drv.com/y3mVuz7KRHmFWV2qwI7SliKCrODNjZRs6lMK8KxOPYda3ekyOkVIyRjAS2GIVLZlnaOXCVp7IYB0nFDzfApWEIgi1cbCPl85iLhRK427eR4qjRyEC5SAlcwKHIa1ZZx_e_NN8lw5GfGhxCNbahpmK4Dnw?width=660&height=262&cropmode=none)

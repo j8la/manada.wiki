@@ -1,4 +1,5 @@
 ## Menu
+- [Introduction](#introduction)
 - [Get status](#get-status)
 - [Get configuration](#get-configuration)
 - [Get members](#get-members)
@@ -14,9 +15,51 @@
 
 =====
 
+### [Introduction](#introduction)
+
+All of these examples use Curl. Gaggle provides SSL self-signed certificate by default. To use it with Curl, you must specify the -k option : 
+```
+curl -k -u [username]:[password] -X GET http://[ip]:8000/api/status
+```
+
+With PowerShell, it's more complicated but not impossible. At the beginning of your script, you must specify this : 
+```powershell
+# Accept self signed certificates
+add-type @"
+        using System.Net;
+        using System.Security.Cryptography.X509Certificates;
+
+            public class AcceptSelfSignedCerts : ICertificatePolicy {
+            public AcceptSelfSignedCerts() {}
+            public bool CheckValidationResult(
+                ServicePoint sPoint, X509Certificate cert,
+                WebRequest wRequest, int certProb) {
+                return true;
+            }
+        }
+"@
+[System.Net.ServicePointManager]::CertificatePolicy = new-object AcceptSelfSignedCerts 
+```
+
+Then : 
+```powershell
+$secpasswd  = ConvertTo-SecureString "mypassword" -AsPlainText -Force
+$cred 	    = New-Object System.Management.Automation.PSCredential("mylogin", $secpasswd)
+
+Invoke-RestMethod -Credential $cred -Method GET -Uri "http://[ip]:8000/api/status"
+```
+
+Authentication is mandatory. The default account is : 
+- Login: default
+- Password : 6agg1e!! 
+
+**Consider changing it!**
+
+=====
+
 ### [Get status](#get-status)
 ```
-curl -X GET http://[ip]:8000/api/status
+curl -u [username]:[password] -X GET http://[ip]:8000/api/status
 ```
 ##### Response :
 ```json
@@ -39,7 +82,7 @@ curl -X GET http://[ip]:8000/api/status
 
 ### [Get configuration](#get-configuration)
 ```
-curl -X GET http://[ip]:8000/api/config
+curl -u [username]:[password] -X GET http://[ip]:8000/api/config
 ```
 ##### Response :
 ```json
@@ -64,7 +107,7 @@ curl -X GET http://[ip]:8000/api/config
 
 ### [Get members](#get-members)
 ```
-curl -X GET http://[ip]:8000/api/config/members
+curl -u [username]:[password] -X GET http://[ip]:8000/api/config/members
 ```
 ##### Response :
 ```json
@@ -86,7 +129,7 @@ curl -X GET http://[ip]:8000/api/config/members
 
 ### [Get logs](#get-logs)
 ```
-curl -X GET http://[ip]:8000/api/log
+curl -u [username]:[password] -X GET http://[ip]:8000/api/log
 ```
 ##### Response :
 ```json
@@ -102,9 +145,10 @@ curl -X GET http://[ip]:8000/api/log
 ```
 
 =====
+
 ### [Get store](#get-store)
 ```
-curl -X GET http://[ip]:8000/api/store
+curl -u [username]:[password] -X GET http://[ip]:8000/api/store
 ```
 ##### Response :
 ```json
@@ -119,9 +163,11 @@ curl -X GET http://[ip]:8000/api/store
 }
 ```
 
+=====
+
 ### [Get node](#get-node)
 ```
-curl -X GET http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X GET http://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 ```json
@@ -131,27 +177,33 @@ curl -X GET http://[ip]:8000/api/store/[node1]
 }
 ```
 
+=====
+
 ### [Get key](#get-key)
 ```
-curl -X GET http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X GET http://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 ```json
 My string value 1
 ```
 
+=====
+
 ### [Create node](#create-node)
 ```
-curl -X POST http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X POST http://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 - **201** : Created
 - **400** : Bad Request
 - **409** : Conflict
+
+=====
 
 ### [Create key](#create-key)
 ```
-curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X POST http://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 - **201** : Created
@@ -159,27 +211,33 @@ curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
 - **404** : Not found
 - **409** : Conflict
 
+=====
+
 ### [Put a value in a key](#put-a-value-in-a-key)
 ```
-curl -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' http://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 - **200** : OK
 - **400** : Bad Request
 - **404** : Not found
+
+=====
 
 ### [Delete a node](#delete-a-node)
 ```
-curl -X DELETE -http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 - **200** : OK
 - **400** : Bad Request
 - **404** : Not found
 
+=====
+
 ### [Delete a key](#delete-a-key)
 ```
-curl -X DELETE -http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]/[key1]
 ```
 `Response :`
 - **200** : OK

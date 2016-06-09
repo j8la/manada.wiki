@@ -5,6 +5,12 @@
 - [Get logs](#get-logs)
 - [Get store](#get-store)
 - [Get node](#get-node)
+- [Get key](#get-key)
+- [Create node](#create-node)
+- [Create key](#create-key)
+- [Put a value in a key](#put-a-value-in-a-key)
+- [Delete a node](#delete-a-node)
+- [Delete a key](#delete-a-key)
 
 =====
 
@@ -118,7 +124,7 @@ curl -X GET http://[ip]:8000/api/store/[node1]
 }
 ```
 
-### Get key :
+### [Get key](#get-key)
 ```
 curl -X GET http://[ip]:8000/api/store/[node1]/[key1]
 ```
@@ -127,7 +133,7 @@ curl -X GET http://[ip]:8000/api/store/[node1]/[key1]
 My string value 1
 ```
 
-### Create node :
+### [Create node](#create-node)
 ```
 curl -X POST http://[ip]:8000/api/store/[node1]
 ```
@@ -136,7 +142,7 @@ curl -X POST http://[ip]:8000/api/store/[node1]
 - **400** : Bad Request
 - **409** : Conflict
 
-### Create key :
+### [Create key](#create-key)
 ```
 curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
 ```
@@ -146,7 +152,7 @@ curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
 - **404** : Not found
 - **409** : Conflict
 
-### Put a value in key :
+### [Put a value in a key](#put-a-value-in-a-key)
 ```
 curl -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' http://[ip]:8000/api/store/[node1]/[key1]
 ```
@@ -155,7 +161,7 @@ curl -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"
 - **400** : Bad Request
 - **404** : Not found
 
-### Delete a node :
+### [Delete a node](#delete-a-node)
 ```
 curl -X DELETE -http://[ip]:8000/api/store/[node1]
 ```
@@ -164,7 +170,7 @@ curl -X DELETE -http://[ip]:8000/api/store/[node1]
 - **400** : Bad Request
 - **404** : Not found
 
-### Delete a key :
+### [Delete a key](#delete-a-key)
 ```
 curl -X DELETE -http://[ip]:8000/api/store/[node1]/[key1]
 ```

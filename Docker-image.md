@@ -7,7 +7,7 @@
 =====
 
 ### [Releases](#releases)
-The Gaggle Docker images are build automatically. The are two branchs : 
+The Gaggle Docker images are built automatically. They are two branches : 
 - Master
 - Dev
 

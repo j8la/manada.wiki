@@ -18,7 +18,7 @@
 ```
 curl -X GET http://[ip]:8000/api/status
 ```
-`Response :`
+##### Response :
 ```json
 {
     "sdate":1464384359801,
@@ -39,7 +39,7 @@ curl -X GET http://[ip]:8000/api/status
 ```
 curl -X GET http://[ip]:8000/api/config
 ```
-`Response :`
+##### Response :
 ```json
 {
     "clusterId":"id",
@@ -62,7 +62,7 @@ curl -X GET http://[ip]:8000/api/config
 ```
 curl -X GET http://[ip]:8000/api/config/members
 ```
-`Response :`
+##### Response :
 ```json
 [
     {
@@ -82,7 +82,7 @@ curl -X GET http://[ip]:8000/api/config/members
 ```
 curl -X GET http://[ip]:8000/api/log
 ```
-`Response :`
+##### Response :
 ```json
 [
     { "date":1464384359803, "type":"NFO", "msg":"Starting..."},
@@ -99,7 +99,7 @@ curl -X GET http://[ip]:8000/api/log
 ```
 curl -X GET http://[ip]:8000/api/store
 ```
-`Response :`
+##### Response :
 ```json
 {
     "test": {
@@ -116,7 +116,7 @@ curl -X GET http://[ip]:8000/api/store
 ```
 curl -X GET http://[ip]:8000/api/store/[node1]
 ```
-`Response :`
+##### Response :
 ```json
 {
     "key1":"My string value 1",
@@ -128,7 +128,7 @@ curl -X GET http://[ip]:8000/api/store/[node1]
 ```
 curl -X GET http://[ip]:8000/api/store/[node1]/[key1]
 ```
-`Response :`
+##### Response :
 ```json
 My string value 1
 ```
@@ -137,7 +137,7 @@ My string value 1
 ```
 curl -X POST http://[ip]:8000/api/store/[node1]
 ```
-`Response :`
+##### Response :
 - **201** : Created
 - **400** : Bad Request
 - **409** : Conflict
@@ -146,7 +146,7 @@ curl -X POST http://[ip]:8000/api/store/[node1]
 ```
 curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
 ```
-`Response :`
+##### Response :
 - **201** : Created
 - **400** : Bad Request
 - **404** : Not found
@@ -156,7 +156,7 @@ curl -X POST http://[ip]:8000/api/store/[node1]/[key1]
 ```
 curl -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"}' http://[ip]:8000/api/store/[node1]/[key1]
 ```
-`Response :`
+##### Response :
 - **200** : OK
 - **400** : Bad Request
 - **404** : Not found
@@ -165,7 +165,7 @@ curl -H "Content-Type: application/json" -X PUT -d '{"value":"My string value 1"
 ```
 curl -X DELETE -http://[ip]:8000/api/store/[node1]
 ```
-`Response :`
+##### Response :
 - **200** : OK
 - **400** : Bad Request
 - **404** : Not found

@@ -35,6 +35,8 @@ curl -X GET http://[ip]:8000/api/status
 - suptime: Service uptime
 - ouptime: OS uptime
 
+=====
+
 ### [Get configuration](#get-configuration)
 ```
 curl -X GET http://[ip]:8000/api/config
@@ -58,6 +60,8 @@ curl -X GET http://[ip]:8000/api/config
 }
 ```
 
+=====
+
 ### [Get members](#get-members)
 ```
 curl -X GET http://[ip]:8000/api/config/members
@@ -78,6 +82,8 @@ curl -X GET http://[ip]:8000/api/config/members
 ]
 ```
 
+=====
+
 ### [Get logs](#get-logs)
 ```
 curl -X GET http://[ip]:8000/api/log
@@ -95,6 +101,7 @@ curl -X GET http://[ip]:8000/api/log
 ]
 ```
 
+=====
 ### [Get store](#get-store)
 ```
 curl -X GET http://[ip]:8000/api/store

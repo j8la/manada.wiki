@@ -2,7 +2,7 @@
 - [Introduction](#Introduction)
 - [Network](#Network)
 - [Store](#Store)
-- [Request and update the store](#Request and update the store)
+- [Request and update the store](#Request-and-update-the-store)
 
 =====
 

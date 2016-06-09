@@ -239,7 +239,7 @@ curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]
 ```
 curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]/[key1]
 ```
-`Response :`
+##### Response : 
 - **200** : OK
 - **400** : Bad Request
 - **404** : Not found

@@ -1,7 +1,9 @@
 ## Menu
 - [Releases](#releases)
 - [Managing containers](#managing-containers)
-- [Change password](#change-password)
+   - [Start container](#start-container)
+   - [Change password](#change-password)
+   - [Memory](#memory)
 - [Tips](#tips)
 
 =====
@@ -20,23 +22,24 @@ docker pull j8la/gaggle:latest
 ```
 or
 ```
-docker pull j8la/gaggle
+docker pull jbla/gaggle
 ```
 
 ##### To pull a specific release : 
 ```
-docker pull j8la/gaggle:release-0.1.0
+docker pull jbla/gaggle:release-0.1.0
 ``` 
 
 ##### To pull a dev image (not recommanded cause no release management on this) : 
 ```
-docker pull j8la/gaggle:dev
+docker pull jbla/gaggle:dev
 ```
 
 =====
 
 ### [Managing containers](#managing-containers)
 
+#### [Start container](#start-container)
 To start Gaggle in Docker container :
 ```
 docker run -d --net=host jbla/gaggle myid
@@ -49,15 +52,39 @@ docker run -d --net=host jbla/gaggle
 
 Multicast and Docker are problematic for now, so only one Gaggle instance must be used by host with the **--net=host** option. This can evolve in the future with next Docker releases (i really hope). 
 
-=====
 
-### [Change password](#change-password)
+#### [Change password](#change-password)
 To change password, your container must be running : 
 ```
 docker exec -it [name] ./gpass
 docker stop [name]
 docker start [name]
 ```
+
+#### [Memory](#memory)
+It is advisable to define the memory limit of the container in order to control resources consumption. Basically, an empty Gaggle's store consumes about 44 Mo for NodeJS engine and the modules. The store lives in memory without compression, so you have to define the limits according to your own estimation of the consumption.
+
+For example, to limit consumption at 60 Mo (About 16 MB usable for the store) : 
+```
+docker run -d -m 60M --net=host jbla/gaggle
+```
+
+If you come across the following error : 
+```
+WARNING: Your kernel does not support memory limit capabilities. Limitation discarded.
+```
+
+You have to edit *"/etc/default/grub"* and put the following line at the end of the file : 
+```
+GRUB_CMDLINE_LINUX="cgroup_enable=memory swapaccount=1"
+```
+
+Then : 
+```
+update-grub
+```
+
+This should work after a reboot.
 
 =====
 

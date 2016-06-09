@@ -19,7 +19,7 @@
 
 All of these examples use Curl. Gaggle provides SSL self-signed certificate by default. To use it with Curl, you must specify the -k option : 
 ```
-curl -k -u [username]:[password] -X GET http://[ip]:8000/api/status
+curl -k -u [username]:[password] -X GET https://[ip]:8000/api/status
 ```
 
 With PowerShell, it's more complicated but not impossible. At the beginning of your script, you must specify this : 
@@ -46,7 +46,7 @@ Then :
 $secpasswd  = ConvertTo-SecureString "mypassword" -AsPlainText -Force
 $cred 	    = New-Object System.Management.Automation.PSCredential("mylogin", $secpasswd)
 
-Invoke-RestMethod -Credential $cred -Method GET -Uri "http://[ip]:8000/api/status"
+Invoke-RestMethod -Credential $cred -Method GET -Uri "https://[ip]:8000/api/status"
 ```
 
 Authentication is mandatory. The default account is : 
@@ -59,7 +59,7 @@ Authentication is mandatory. The default account is :
 
 ### [Get status](#get-status)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/status
+curl -u [username]:[password] -X GET https://[ip]:8000/api/status
 ```
 ##### Response :
 ```json
@@ -82,7 +82,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/status
 
 ### [Get configuration](#get-configuration)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/config
+curl -u [username]:[password] -X GET https://[ip]:8000/api/config
 ```
 ##### Response :
 ```json
@@ -107,7 +107,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/config
 
 ### [Get members](#get-members)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/config/members
+curl -u [username]:[password] -X GET https://[ip]:8000/api/config/members
 ```
 ##### Response :
 ```json
@@ -129,7 +129,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/config/members
 
 ### [Get logs](#get-logs)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/log
+curl -u [username]:[password] -X GET https://[ip]:8000/api/log
 ```
 ##### Response :
 ```json
@@ -148,7 +148,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/log
 
 ### [Get store](#get-store)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/store
+curl -u [username]:[password] -X GET https://[ip]:8000/api/store
 ```
 ##### Response :
 ```json
@@ -167,7 +167,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/store
 
 ### [Get node](#get-node)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X GET https://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 ```json
@@ -181,7 +181,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/store/[node1]
 
 ### [Get key](#get-key)
 ```
-curl -u [username]:[password] -X GET http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X GET https://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 ```json
@@ -192,7 +192,7 @@ My string value 1
 
 ### [Create node](#create-node)
 ```
-curl -u [username]:[password] -X POST http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X POST https://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 - **201** : Created
@@ -203,7 +203,7 @@ curl -u [username]:[password] -X POST http://[ip]:8000/api/store/[node1]
 
 ### [Create key](#create-key)
 ```
-curl -u [username]:[password] -X POST http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X POST https://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response :
 - **201** : Created
@@ -226,7 +226,7 @@ curl -u [username]:[password] -H "Content-Type: application/json" -X PUT -d '{"v
 
 ### [Delete a node](#delete-a-node)
 ```
-curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]
+curl -u [username]:[password] -X DELETE -https://[ip]:8000/api/store/[node1]
 ```
 ##### Response :
 - **200** : OK
@@ -237,7 +237,7 @@ curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]
 
 ### [Delete a key](#delete-a-key)
 ```
-curl -u [username]:[password] -X DELETE -http://[ip]:8000/api/store/[node1]/[key1]
+curl -u [username]:[password] -X DELETE -https://[ip]:8000/api/store/[node1]/[key1]
 ```
 ##### Response : 
 - **200** : OK

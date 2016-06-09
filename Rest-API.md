@@ -73,7 +73,7 @@ curl -u [username]:[password] -X GET http://[ip]:8000/api/status
     "ouptime":613317
 }
 ```
-`Details`
+##### Details : 
 - sdate: Starting date of the service
 - suptime: Service uptime
 - ouptime: OS uptime

@@ -35,4 +35,4 @@ docker stop [name]
 docker start [name]
 ```
 
-More informations on Docker image in the dedicated section : https://github.com/j8la/gaggle/wiki/docker-image
+More informations on Docker image in the [dedicated section](https://github.com/j8la/gaggle/wiki/docker-image)

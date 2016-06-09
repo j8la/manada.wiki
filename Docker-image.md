@@ -14,6 +14,7 @@ The Gaggle Docker images are built automatically. They are two branches :
 - Dev
 
 Actual releases that you can pull : 
+- 0.5.1
 - 0.1.0
 
 ##### To pull the latest image : 
@@ -27,7 +28,7 @@ docker pull jbla/gaggle
 
 ##### To pull a specific release : 
 ```
-docker pull jbla/gaggle:release-0.1.0
+docker pull jbla/gaggle:release-0.5.1
 ``` 
 
 ##### To pull a dev image (not recommanded cause no release management on this) : 

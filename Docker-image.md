@@ -39,7 +39,7 @@ docker pull j8la/gaggle:dev
 
 To start Gaggle in Docker container :
 ```
-docker run --net=host -d jbla/gaggle myid
+docker run -d --net=host jbla/gaggle myid
 ```
 
 "myid" is the cluster id that will be used for discovery. If it's not specified, the cluster id "gaggle" will be used :

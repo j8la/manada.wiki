@@ -1,5 +1,5 @@
-# Welcome to the Gaggle wiki!
-
+![Gaggle](http://files.gandi.ws/gandi75827/image/gaggleb.png) 
+=====
 Gaggle is a distributed store service that works with multicast discovery.
 
 ## Menu

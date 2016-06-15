@@ -1,4 +1,4 @@
-Gaggle
+![Gaggle](http://files.gandi.ws/gandi75827/image/gaggleb.png)
 =====
 
 ## Menu
@@ -10,7 +10,7 @@ Gaggle
 =====
 
 ### [Introduction](#introduction)
-Gaggle is a Node JS application that aims to maintain a distributed configuration store on the network and is specially designed to working in Docker containers. Gaggle finds each instance on the network with multicast discovery system and builds a list, the cluster, that will be used to update or replicate the store. 
+Gaggle is a Node JS application that aims to maintain a distributed configuration store in JSON format, on the network, and is specially designed to working in Docker containers. Gaggle finds each instance on the network with multicast discovery system and builds a list, the cluster, that will be used to update or replicate the store.  
 
 Gaggle provides, on each instance, a REST API to update the store, serve datas, check the status, get members ... Apart from multicast discovery, communication between each instance is realized through the REST API.
 
@@ -24,6 +24,8 @@ The 2900/UDP port is used for discovery and 8000/TCP port is used for REST API c
 Multicast and Docker are problematic for now, so only one Gaggle instance must be used by host with the **--net=host** option when starting container. This can evolve in the future with next Docker releases (i really hope). The ultimate goal would be to use Gaggle with the network overlay driver.
 
 Good news, Gaggle Docker container and multicast are working perfectly with [Weave Net](https://www.weave.works/products/weave-net/). In this case, you must use **--net=weave**. This configuration is described in the wiki documentation. 
+
+![WeaveNet](https://qu3paw-bn1306.files.1drv.com/y3m_Vmjh3psS5rAqOiQW778m_GHDsGUkmlhdE8gxKJBhRcNQiR4StJFfwqjZ7yoktoSczdFTpm1ZfTxc6y1I_WPxPc6BiQKMpfL8FNY_zySPDQQt0Q7Ju88u_YD1c-pwlDGwaIzL03B6K0yqXUdT-hvvg?width=500&height=376&cropmode=none)
 
 ### [Store](#store)
 The store is structured, for now, as follows :

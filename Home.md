@@ -8,4 +8,4 @@ Gaggle is a distributed store service that works with multicast discovery.
 3. [Prerequisites](3.-prerequisites)
 4. [Rest API](4.-rest-api)
 5. [Docker image](5.-docker-image)
-6. [Using with Docker & Weave Net](6.-using-with-docker-weavenet)
+6. [Using with Docker & Weave Net](6.-Using-Docker-&-Weave-Net)

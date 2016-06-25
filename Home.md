@@ -1,6 +1,6 @@
-![Gaggle](http://files.gandi.ws/gandi75827/image/gaggleb.png) 
+![Manada](http://files.gandi.ws/gandi76242/image/logo_full.png)
 =====
-Gaggle is a distributed store service that works with multicast discovery.
+Manada is a distributed store service that works with multicast discovery.
 
 ## Menu
 1. [How it works] (1.-how-it-works)
